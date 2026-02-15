@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:17:06 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/08 18:08:42 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/15 15:22:20 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef struct customstack
 {
 	int					value;
 	struct customstack	*prev;
-	struct customstack	*next;	
+	struct customstack	*next;
 }	t_customstack;
 
 typedef struct variablestruct
@@ -36,12 +36,31 @@ typedef struct variablestruct
 	t_customstack	*stackb_tail;
 }	t_variablestruct;
 
+typedef struct push
+{
+	t_customstack	*a_firstnode;
+	t_customstack	*a_secondnode;
+	t_customstack	*b_firstnode;
+	t_customstack	*b_secondnode;
+}	t_push;
+
 int				ft_isspacesignnumber(int c);
 int				check_input(int argc, char **argv);
-int				ft_atoi(const char *nptr);
 int				ft_customatoi(const char *nptr);
+int				ft_staticvaratoi(const char *nptr);
+int				checkoverunderflow(long nb);
 void			create_stack(int argc, char **argv, t_variablestruct *vars);
 t_customstack	*parse(int argc, char **argv, t_variablestruct *vars);
 void			init_vars(t_variablestruct *vars);
+void			sa(t_variablestruct *vars);
+void			sb(t_variablestruct *vars);
+void			pb(t_variablestruct *vars);
+void			pa(t_variablestruct *vars);
+void			pushb_init(t_variablestruct *vars, t_push *pushvar);
+void			ra(t_variablestruct *vars);
+void			rb(t_variablestruct *vars);
+void			rr(t_variablestruct *vars);
+
+
 
 #endif
