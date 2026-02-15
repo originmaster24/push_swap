@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:17:06 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 15:22:20 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/15 18:07:22 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,9 @@ void			pushb_init(t_variablestruct *vars, t_push *pushvar);
 void			ra(t_variablestruct *vars);
 void			rb(t_variablestruct *vars);
 void			rr(t_variablestruct *vars);
+void			rotate_astack(t_variablestruct *vars);
+void			rotate_bstack(t_variablestruct *vars);
+
 
 
 

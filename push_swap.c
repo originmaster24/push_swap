@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:16:09 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 15:54:59 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/15 18:04:28 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,6 @@ void	create_stack1(int argc, char **argv, t_variablestruct *vars,
 		vars -> stacka_nnode -> prev = vars -> stacka_tail;
 		vars -> stacka_tail -> next = vars -> stacka_nnode;
 		vars -> stacka_tail = vars -> stacka_nnode;
-		printf("createstack1 stacka head %p pb stacka tail %p\n", vars -> stacka_head, vars -> stacka_tail);
-		printf("stacka tail value %d\n", vars -> stacka_tail -> value);
-		
 	}
 }
 
@@ -106,8 +103,12 @@ int	main(int argc, char **argv)
 	t_customstack		*debug;
 	//debug
 	ft_putstr_fd("we starting push_swap\n", 1);
+	setvbuf(stdout, NULL, _IONBF, 0);
+	
 	init_vars(&vars);
 	stacka = parse(argc, argv, &vars);
+
+	
 	//this the if below is debug
 	if (!stacka)
 		ft_putstr_fd("NULL STACK for some reason\n", 2);
@@ -122,7 +123,21 @@ int	main(int argc, char **argv)
 	pb(&vars);
 	pb(&vars);
 	pb(&vars);
-	rb(&vars);
+	pb(&vars);
+	pb(&vars);
+	sb(&vars);
+	sb(&vars);
+
+	// stackb
+	printf("stackb\n");
+	debug = vars.stackb_head;
+	while (debug != NULL)
+	{
+		printf("%d\n", debug -> value);
+		debug = debug -> next;
+	}
+
+	rr(&vars);
 
 	//stacka
 	printf("stacka\n");
@@ -141,14 +156,7 @@ int	main(int argc, char **argv)
 		printf("%d\n", debug -> value);
 		debug = debug -> next;
 	}
-
-	// printf("\n\n------\n\n");
-	// debug = vars.stacka_tail;
-	// while (debug != NULL)
-	// {
-	// 	printf("%d\n", debug -> value);
-	// 	debug = debug -> prev;
-	// }
+	
 	//debug
 	ft_putstr_fd("\nend of pushswap\n", 1);
 }
