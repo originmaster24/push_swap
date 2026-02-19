@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 18:12:49 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 12:05:33 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 19:38:24 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,3 +23,21 @@ int	checkoverunderflow(long nb)
 	}
 	return (nb);
 }
+
+
+int	is_emptystring(char *s1)
+{
+	int	idx;
+	int	is_empty;
+
+	is_empty = 1;
+	idx = -1;
+	while (s1[++idx] != '\0' && is_empty == 1)
+	{
+		if (ft_isspacesignnumber(s1[idx]) == 1 || \
+			ft_isspacesignnumber(s1[idx]) == 2)
+			is_empty = 0;
+	}
+	return (is_empty);
+}
+

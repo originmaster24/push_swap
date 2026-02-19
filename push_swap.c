@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:16:09 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 18:04:28 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 19:36:25 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	create_stack1(int argc, char **argv, t_variablestruct *vars,
 	vars -> stacka_nnode = malloc(sizeof(t_customstack));
 	//allocation problem just print "Error\n"
 	if (vars -> stacka_nnode == NULL)
-		return (write(2, "mallerror1\n", 6), exit(1));
+		return (ft_putstr_fd("Error\n", 2), exit(1));
 	if (argc == 2)
 		vars -> stacka_nnode -> value = whichatoi(argv[1]);
 	else
@@ -61,6 +61,11 @@ void	create_stack(int argc, char **argv, t_variablestruct *vars)
 		idx = 0;
 		while (++idx < argc)
 		{
+			if (is_emptystring(argv[idx]))
+			{
+				ft_putstr_fd("Error\n", 2);
+				exit(1);
+			}
 			create_stack1(argc, argv, vars, ft_customatoi);
 		}
 	}
@@ -79,7 +84,10 @@ t_customstack	*parse(int argc, char **argv, t_variablestruct *vars)
 		//the if below means the checkstatus == 0 and some arg contains chars
 		//diffent from space sign and numbers
 		if (!check_status)
-			ft_putstr_fd("Error\n", 2); 
+		{
+			ft_putstr_fd("Error\n", 2);
+			exit(1);
+		}
 		return (NULL);
 	}
 	create_stack(argc, argv, vars);
@@ -104,14 +112,18 @@ int	main(int argc, char **argv)
 	//debug
 	ft_putstr_fd("we starting push_swap\n", 1);
 	setvbuf(stdout, NULL, _IONBF, 0);
-	
+
 	init_vars(&vars);
 	stacka = parse(argc, argv, &vars);
 
-	
-	//this the if below is debug
+	//this the if below is debug debug shit this is permanent
 	if (!stacka)
+	{
 		ft_putstr_fd("NULL STACK for some reason\n", 2);
+		ft_putstr_fd("Error\n", 2); 
+		exit(1);
+	}
+
 	//some debug code below the debug print stacka
 	debug = vars.stacka_head;
 	while (debug != NULL)

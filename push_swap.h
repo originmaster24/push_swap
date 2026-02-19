@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:17:06 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 18:07:22 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:02:40 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,14 @@ void			rb(t_variablestruct *vars);
 void			rr(t_variablestruct *vars);
 void			rotate_astack(t_variablestruct *vars);
 void			rotate_bstack(t_variablestruct *vars);
+int				is_emptystring(char *s1);
+void			rrb(t_variablestruct *vars);
+void			rra(t_variablestruct *vars);
+void			rrr(t_variablestruct *vars);
+void			reverse_rotate_astack(t_variablestruct *vars);
+void			reverse_rotate_bstack(t_variablestruct *vars);
+
+
 
 
 
