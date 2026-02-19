@@ -6,11 +6,21 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:16:09 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/19 19:36:25 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:27:00 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	init_customstack(t_customstack *ptr)
+{
+	ptr -> next = NULL;
+	ptr -> prev = NULL;
+	ptr -> value = 888888;
+	ptr -> target_position = -1;
+	ptr -> current_position = -1;
+	ptr -> cost = -1;
+}
 
 void	create_stack1(int argc, char **argv, t_variablestruct *vars,
 	int (*whichatoi)(const char *))
@@ -23,12 +33,11 @@ void	create_stack1(int argc, char **argv, t_variablestruct *vars,
 	//allocation problem just print "Error\n"
 	if (vars -> stacka_nnode == NULL)
 		return (ft_putstr_fd("Error\n", 2), exit(1));
+	init_customstack(vars -> stacka_nnode);
 	if (argc == 2)
 		vars -> stacka_nnode -> value = whichatoi(argv[1]);
 	else
 		vars -> stacka_nnode -> value = whichatoi(argv[argv_index++]);
-	vars -> stacka_nnode -> next = NULL;
-	vars -> stacka_nnode -> prev = NULL;
 	if (vars -> stacka_head == NULL)
 	{
 		vars -> stacka_head = vars -> stacka_nnode;
@@ -124,6 +133,11 @@ int	main(int argc, char **argv)
 		exit(1);
 	}
 
+//------------------------------------------
+//main code inside the delimiters
+	set_target_position(&vars);
+
+//------------------------------------------
 	//some debug code below the debug print stacka
 	debug = vars.stacka_head;
 	while (debug != NULL)
@@ -168,7 +182,7 @@ int	main(int argc, char **argv)
 		printf("%d\n", debug -> value);
 		debug = debug -> next;
 	}
-	
+
 	//debug
 	ft_putstr_fd("\nend of pushswap\n", 1);
 }

@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:17:06 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:02:40 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:26:35 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@ typedef struct customstack
 	int					value;
 	struct customstack	*prev;
 	struct customstack	*next;
+	int					target_position;
+	int					current_position;
+	long				cost;
 }	t_customstack;
 
 typedef struct variablestruct
@@ -34,6 +37,7 @@ typedef struct variablestruct
 	t_customstack	*stackb_head;
 	t_customstack	*stackb_nnode;
 	t_customstack	*stackb_tail;
+	int				median;
 }	t_variablestruct;
 
 typedef struct push
@@ -68,6 +72,7 @@ void			rra(t_variablestruct *vars);
 void			rrr(t_variablestruct *vars);
 void			reverse_rotate_astack(t_variablestruct *vars);
 void			reverse_rotate_bstack(t_variablestruct *vars);
+void			set_target_position(t_variablestruct *vars);
 
 
 

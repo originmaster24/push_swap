@@ -6,9 +6,15 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 12:14:38 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/15 14:52:08 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/19 20:28:42 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+int	stacklenght
+
+void set_target_position(t_variablestruct *vars)
+{
+	
+}
