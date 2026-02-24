@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:17:06 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:26:35 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/24 19:26:51 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ typedef struct variablestruct
 	t_customstack	*stackb_nnode;
 	t_customstack	*stackb_tail;
 	int				median;
+	int				lenght;
 }	t_variablestruct;
 
 typedef struct push
@@ -72,7 +73,14 @@ void			rra(t_variablestruct *vars);
 void			rrr(t_variablestruct *vars);
 void			reverse_rotate_astack(t_variablestruct *vars);
 void			reverse_rotate_bstack(t_variablestruct *vars);
-void			set_target_position(t_variablestruct *vars);
+//int				totopcost(t_customstack *node, t_variablestruct *vars);
+int				set_current_position(t_customstack *headnode);
+int				set_target_position(t_customstack *headnode);
+void			updatelenghta(t_variablestruct *vars);
+void			updatelenghtb(t_variablestruct *vars);
+int				stacklenght(t_customstack	*headnode);
+//int				isduplicatepresent(t_variablestruct *vars);
+
 
 
 

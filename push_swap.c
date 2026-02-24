@@ -6,7 +6,7 @@
 /*   By: zzhu <zzhu@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 11:16:09 by zzhu              #+#    #+#             */
-/*   Updated: 2026/02/19 20:27:00 by zzhu             ###   ########.fr       */
+/*   Updated: 2026/02/24 19:28:16 by zzhu             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,8 @@ void	init_vars(t_variablestruct *vars)
 	vars -> stackb_head = NULL;
 	vars -> stackb_nnode = NULL;
 	vars -> stackb_tail = NULL;
+	vars -> median = 0;
+	vars -> lenght = 0;
 }
 
 int	main(int argc, char **argv)
